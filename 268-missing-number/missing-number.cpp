@@ -14,7 +14,6 @@ public:
             Xor^=nums[i];
         }
 
-
         return XOR^Xor;
     }
 };
