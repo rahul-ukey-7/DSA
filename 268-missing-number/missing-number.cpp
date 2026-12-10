@@ -5,15 +5,15 @@ public:
         int XOR=0;
         int Xor=0;
 
-        for(i=0;i<=nums.size();i++)
-        {
-            XOR^=i;
-        }
+        int n = nums.size();
+
 
         for(i=0;i<nums.size();i++)
         {
+            XOR^=(i+1);
             Xor^=nums[i];
         }
+
 
         return XOR^Xor;
     }
