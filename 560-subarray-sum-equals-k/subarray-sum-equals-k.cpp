@@ -1,33 +1,30 @@
 class Solution {
 public:
     int subarraySum(vector<int>& nums, int k) {
-        int count=0;
-        int n=nums.size();
-        int i;
-        int j;
+        int n = nums.size();
 
-        
+        int i = 0;
+        int count = 0;
 
-        for(i=0;i<n;i++)
+        while(i<n)
         {
-            
-            int currsum=nums[i];
+            int sum = 0;
 
-            if(currsum==k)
+            int j=i;
+
+            while(j<n)
             {
-                count++;
-            }
+                sum += nums[j];
 
-            for(j=i+1;j<n;j++)
-            {
-                currsum+=nums[j];
-
-                if(currsum==k)
+                if(sum==k)
                 {
                     count++;
                 }
+
+                j++;
             }
-            currsum=0;
+
+            i++;
         }
 
         return count;
