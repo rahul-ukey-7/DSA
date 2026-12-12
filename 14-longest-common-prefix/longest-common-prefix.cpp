@@ -7,6 +7,7 @@ public:
         {
             return strs[0];
         }
+        
         string main = strs[0];
 
         string ans="";
