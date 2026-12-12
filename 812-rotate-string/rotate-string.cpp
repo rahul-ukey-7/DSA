@@ -3,28 +3,26 @@ public:
     bool rotateString(string s, string goal) {
         int n=goal.size();
         int i;
-        int c=n-1;
+        int c=1;
 
         if(s==goal)
         {
             return true;
         }
 
-        while(c)
+        while(c<n)
         {
-            char x=goal[0];
-            for(i=0;i<n-1;i++)
-            {
-                goal[i]=goal[i+1];
-            }
-            goal[n-1]=x;
+            string b = s;
+            reverse(b.begin(),b.begin()+c);
+            reverse(b.begin()+c,b.end());
+            reverse(b.begin(),b.end());
 
-            if(goal==s)
+            if(b==goal)
             {
                 return true;
             }
-            
-            c--;
+
+            c++;
         }
 
         return false;
