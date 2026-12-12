@@ -1,32 +1,32 @@
 class Solution {
 public:
     string frequencySort(string s) {
-        unordered_map<char, int> freq;
+        string ans="";
+        unordered_map<char,int> mpp;
+        int n = s.size();
 
-        // Count frequency
-        for (char ch : s) {
-            freq[ch]++;
+        for(int i=0;i<n;i++)
+        {
+            mpp[s[i]]++;
         }
 
-        // Store {frequency, character}
-        vector<pair<int, char>> v;
+        vector<pair<int,char>> v;
 
-        for (auto x : freq) {
-            v.push_back({x.second, x.first});
+        for(auto it: mpp)
+        {
+            v.emplace_back(it.second,it.first);
         }
 
-        // Sort by frequency descending
-        sort(v.rbegin(), v.rend());
+        sort(v.begin(),v.end(),greater<pair<int,int>>());
 
-        string ans = "";
+        for(auto it: v)
+        {
+            int count = it.first;
+            char word = it.second;
 
-        // Build answer
-        for (auto x : v) {
-            int count = x.first;
-            char ch = x.second;
-
-            ans += string(count, ch);
+            ans += string(count,word);
         }
+
 
         return ans;
     }
