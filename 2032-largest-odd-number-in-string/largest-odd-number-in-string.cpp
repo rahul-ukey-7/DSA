@@ -1,15 +1,21 @@
 class Solution {
 public:
     string largestOddNumber(string num) {
-        
-        for(int i=num.length()-1;i>=0;i--)
-        {
-            if((num[i]-'0')%2!=0)
-            {
-                return num.substr(0,i+1);
-            }
-        }
+       int n = num.size();
+       string ans = "";
 
-        return "";
+       int lastindex = n-1;
+
+       while(lastindex>=0)
+       {
+            if((num[lastindex]-'0') % 2 != 0)
+            {
+                ans = num.substr(0,lastindex+1);
+                break;
+            }
+            lastindex--;
+       }
+
+        return ans;
     }
 };
