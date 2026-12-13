@@ -1,51 +1,41 @@
 class Solution {
 public:
-    int partition(vector<int>& nums,int low,int high)
-    {
-        int pivot = nums[low];
-        int left = low;
-        int right = high;
-
-        while(left<right)
-        {
-            while(nums[left]<=pivot && left<=high-1)
-            {
-                left++;
-            }
-
-            while(nums[right]>pivot && right>=low+1)
-            {
-                right--;
-            }
-
-            if(left<right)
-            {
-                swap(nums[left],nums[right]);
-            }
-        }
-
-        swap(nums[low],nums[right]);
-
-        return right;
-    }
-    void quicksort(vector<int>& nums,int low,int high)
-    {
-        if(low<high)
-        {
-        int partition_index = partition(nums,low,high);
-        quicksort(nums,low,partition_index-1);
-        quicksort(nums,partition_index+1,high);
-        }
-        else
-        {
-            return;
-        }
-    }
     void sortColors(vector<int>& nums) {
-        int n=nums.size();
-        int low = 0;
-        int high = n-1;
+        int n = nums.size();
 
-        quicksort(nums,low,high);
+        int cnt0 = 0;
+        int cnt1 = 0;
+        int cnt2 = 0;
+
+        for(int i=0;i<n;i++)
+        {
+            if(nums[i]==0)
+            {
+                cnt0++;
+            }
+            else if(nums[i]==1)
+            {
+                cnt1++;
+            }
+            else
+            {
+                cnt2++;
+            }
+        }
+
+        for(int i=0;i<cnt0;i++)
+        {
+            nums[i]=0;
+        }
+
+        for(int i=cnt0;i<cnt0+cnt1;i++)
+        {
+            nums[i]=1;
+        }
+
+        for(int i=cnt0+cnt1;i<n;i++)
+        {
+            nums[i]=2;
+        }
     }
 };
