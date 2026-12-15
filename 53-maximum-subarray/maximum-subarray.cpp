@@ -1,52 +1,59 @@
 class Solution {
 public:
-    int maxi = INT_MIN;
-    void merge(vector<int>& nums,int low,int mid,int high)
+    int merge(vector<int>& nums,int low,int mid,int high)
     {
+        int leftsum = INT_MIN;
         int sum = 0;
-        for(int i = low;i<=high;i++)
+
+        for(int i=mid;i>=low;i--)
         {
             sum += nums[i];
 
-            maxi = max(sum,maxi);
-
-            if(sum<0)
+            if(sum>leftsum)
             {
-                sum = 0;
+                leftsum = sum;
             }
         }
+
+        int rightsum = INT_MIN;
+        sum = 0;
+
+        for(int j=mid+1;j<=high;j++)
+        {
+            sum += nums[j];
+
+            if(sum>rightsum)
+            {
+                rightsum = sum;
+            }
+        }
+
+        return leftsum+rightsum;
     }
 
-    void split(vector<int>& nums,int low,int high)
+    int split(vector<int>& nums,int low,int high)
     {
         if(low<high)
         {
             int mid = low + (high-low)/2;
 
-            split(nums,low,mid);
-            split(nums,mid+1,high);
-            merge(nums,low,mid,high);
+            int LSS = split(nums,low,mid);
+            int RSS = split(nums,mid+1,high);
+            int CSS = merge(nums,low,mid,high);
+
+            return max({LSS,RSS,CSS});
         }
         else
         {
-            return;
+            return nums[low];
         }
     }
 
     int maxSubArray(vector<int>& nums) {
         int n = nums.size();
-
-        if(n==1)
-        {
-            return nums[0];
-        }
-
         int low = 0;
         int high = n-1;
 
-        split(nums,low,high);
-
-        return maxi;
-        
+        return split(nums,low,high); 
     }
 };
