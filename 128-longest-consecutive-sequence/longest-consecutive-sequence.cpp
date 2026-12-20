@@ -2,32 +2,38 @@ class Solution {
 public:
     int longestConsecutive(vector<int>& nums) {
         int n = nums.size();
-        unordered_map<long long,int> mpp;
-        int maxi = 0;
+
+        if(n == 0)
+        {
+            return 0;
+        }
+        
+        unordered_set<int> st;
+        int longest = 1;
+
 
         for(int i=0;i<n;i++)
         {
-            mpp[nums[i]]=i;
+            st.emplace(nums[i]);
         }
 
-        for(auto it:mpp)
+        for(auto it:st)
         {
-            if(mpp.find(it.first-1)==mpp.end())
+            if(st.find(it-1) == st.end())
             {
-                int num = it.first;
-                int count = 1;
+                int cnt = 1;
+                int x = it;
 
-                while(mpp.find(num+1)!=mpp.end())
+                while(st.find(x+1) != st.end())
                 {
-                    count++;
-                    num = num + 1;
+                    x = x+1;
+                    cnt += 1;
                 }
 
-                
-                maxi = max(count,maxi);
+                longest = max(longest,cnt);
             }
         }
 
-        return maxi;
+        return longest;
     }
 };
