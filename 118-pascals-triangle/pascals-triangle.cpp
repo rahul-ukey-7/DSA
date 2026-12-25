@@ -1,33 +1,28 @@
 class Solution {
 public:
-    int nCr(int n, int r) 
+    vector<int> generaterows(int row)
     {
-        if(r > n) return 0;
-        r=min(r, n - r);
+        long long res = 1;
+        vector<int> ansrow;
+        ansrow.emplace_back(res);
 
-        int ans=1;
-        for(int i=1; i<=r;i++)
-            ans=ans*(n - r + i)/i;
-
-        return ans;
-    }
-    vector<vector<int>> generate(int numRows) {
-        vector<vector<int>> ans;
-        int n=1;
-        ans.push_back({1});
-        vector<int> temp;
-        while(n<numRows)
+        for(int col=1;col<row;col++)
         {
-            int i=0;
-            while(i<=n)
-            {
-                temp.push_back(nCr(n,i));
-                i++;
-            }
-            ans.push_back(temp);
-            temp.clear();
+            res = res * (row-col);
+            res = res / col;
+            ansrow.emplace_back(res);
+        }
 
-            n++;
+        return ansrow;
+    }
+    vector<vector<int>> generate(int numRows) 
+    {
+        vector<vector<int>> ans;
+
+        for(int i=1;i<=numRows;i++)
+        {
+            vector<int> temp = generaterows(i);
+            ans.emplace_back(temp);
         }
 
         return ans;
