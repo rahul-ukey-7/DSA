@@ -1,24 +1,27 @@
 class Solution {
 public:
     vector<int> majorityElement(vector<int>& nums) {
-        vector<int> ans;
+        vector<int> ls;
         int n=nums.size();
+        int mini = n/3 +1;
 
         unordered_map<int,int> mpp;
 
         for(int i=0;i<n;i++)
         {
             mpp[nums[i]]++;
-        }
 
-        for(auto it: mpp)
-        {
-            if(it.second>n/3)
+            if(mpp[nums[i]] == mini)
             {
-                ans.push_back(it.first);
+                ls.emplace_back(nums[i]);
+            }
+
+            if(ls.size() == 2)
+            {
+                break;
             }
         }
-
-        return ans;
+        
+        return ls;
     }
 };
