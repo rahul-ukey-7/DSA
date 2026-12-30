@@ -1,23 +1,46 @@
 class Solution {
 public:
-    void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {
-        int i=m-1;
-        int j=0;
-
-        while(i>=0 && j<n)
+    void swapifgreater(vector<int>& nums1, vector<int>& nums2, int ind1, int ind2)
+    {
+        if(nums1[ind1]>nums2[ind2])
         {
-            if(nums1[i]>nums2[j])
-            {
-                swap(nums1[i--],nums2[j++]);
-            }
-            else
-            {
-                break;
-            }
+            swap(nums1[ind1],nums2[ind2]);
         }
+    }
+    void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {
+        int len = m + n;
+        int gap = len/2 + (len%2);
 
-        sort(nums1.begin(),nums1.begin()+m);
-        sort(nums2.begin(),nums2.begin()+n);
+        while(gap>0)
+        {
+            int left = 0;
+            int right = left + gap;
+
+            while(right<len)
+            {
+                if(left<m && right>=m)
+                {
+                    swapifgreater(nums1,nums2,left,right-m);
+                }
+                else if(left>=m)
+                {
+                    swapifgreater(nums2,nums2,left-m,right-m);
+                }
+                else
+                {
+                    swapifgreater(nums1,nums1,left,right);
+                }
+                
+                left++;
+                right++;
+            }
+                if(gap == 1)
+                {
+                    break;
+                }
+
+                gap = gap/2 + (gap%2);
+        }
 
         for(int i=m;i<n+m;i++)
         {
