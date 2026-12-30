@@ -1,36 +1,27 @@
 class Solution {
 public:
     void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {
-        vector<int> nums3(m+n);
-        int i=0;
+        int i=m-1;
         int j=0;
-        int k=0;
 
-        while(i<m && j<n)
+        while(i>=0 && j<n)
         {
-            if(nums1[i]<=nums2[j])
+            if(nums1[i]>nums2[j])
             {
-                nums3[k++]=nums1[i++];
+                swap(nums1[i--],nums2[j++]);
             }
             else
             {
-                nums3[k++]=nums2[j++];
+                break;
             }
         }
 
-        while(i<m)
-        {
-            nums3[k++]=nums1[i++];
-        }
+        sort(nums1.begin(),nums1.begin()+m);
+        sort(nums2.begin(),nums2.begin()+n);
 
-        while(j<n)
+        for(int i=m;i<n+m;i++)
         {
-            nums3[k++]=nums2[j++];
-        }
-
-        for(int i=0;i<n+m;i++)
-        {
-                nums1[i]=nums3[i];
+                nums1[i]=nums2[i-m];
         }
 
     }
